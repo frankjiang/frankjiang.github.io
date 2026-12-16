@@ -1,501 +1,558 @@
+@font-face {
+  font-family: Geist;
+  font-style: normal;
+  font-weight: 100 900;
+  font-display: swap;
+  src: url("vendor/geist/latin.woff2") format("woff2");
+}
+
 :root {
-    --bg-dark: #0a0a0c;
-    --text-main: #ffffff;
-    --text-muted: #a0a0b0;
-    --accent-primary: #7000ff; /* 赛博紫 */
-    --accent-secondary: #00f0ff; /* 霓虹蓝 */
-    --glass-bg: rgba(20, 20, 25, 0.6);
-    --glass-border: rgba(255, 255, 255, 0.08);
-    --card-hover: rgba(255, 255, 255, 0.05);
-    
-    --font-heading: 'Space Grotesk', sans-serif;
-    --font-body: 'Inter', sans-serif;
-    --font-serif: 'Cinzel', serif;
+  color-scheme: dark;
+  --bg: #0c0c14;
+  --rail: #131326;
+  --ink: #f5f4fc;
+  --text: #d8d8e7;
+  --muted: #b8b8ce;
+  --purple: #c7b0ff;
+  --cyan: #8ee6ea;
+  --surface: #1b1a2c;
+  --line: #dfdaf424;
+  --nav-height: 4.75rem;
+  --gutter: clamp(1.2rem, 5vw, 5.5rem);
+  --chapter: clamp(3.25rem, 5vw, 5rem);
+  --radius: .7rem;
+  container: page / inline-size;
 }
 
-* { margin: 0; padding: 0; box-sizing: border-box; }
-
+*, *::before, *::after { box-sizing: border-box; }
+body, h1, h2, h3, p, figure, ul, ol { margin: 0; }
 body {
-    background-color: var(--bg-dark);
-    color: var(--text-main);
-    font-family: var(--font-body);
-    line-height: 1.7;
-    overflow-x: hidden;
-    min-height: 100vh;
+  font: 430 1rem/1.6 Geist, system-ui, sans-serif;
+  -webkit-font-smoothing: antialiased;
+  background: var(--bg);
+  color: var(--ink);
+  display: grid;
+  grid-template-columns: max(21rem, 31vw, 50vw - 19rem) minmax(0, 1fr);
+  grid-template-rows: auto 1fr auto;
+  grid-template-areas: "profile header" "profile main" "profile footer";
+  align-items: start;
+}
+a { color: inherit; text-decoration: none; text-underline-offset: .21em; }
+button { font: inherit; color: inherit; border: 0; background: none; padding: 0; cursor: pointer; }
+button:disabled { cursor: default; }
+a, button { touch-action: manipulation; -webkit-tap-highlight-color: transparent; }
+[hidden] { display: none !important; }
+:where(a, button, video):focus-visible { outline: 2px solid var(--cyan); outline-offset: 3px; }
+::selection { background: var(--purple); color: var(--bg); }
+img, video { display: block; max-width: 100%; height: auto; }
+svg {
+  display: block;
+  width: 1.15rem;
+  height: 1.15rem;
+  flex: none;
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 1.8;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+.icons, .skip-link { position: absolute; }
+.icons { width: 0; height: 0; }
+.skip-link {
+  z-index: 11;
+  inset: .75rem auto auto .75rem;
+  padding: .5rem 1rem;
+  color: var(--bg);
+  background: var(--ink);
+  transform: translateY(-160%);
+}
+.skip-link:focus { transform: none; }
+.site-header, main, .site-footer {
+  width: min(54rem, 100% - 2 * var(--gutter));
+  margin-left: var(--gutter);
+  min-width: 0;
+}
+main { grid-area: main; padding-top: clamp(1.8rem, 3vw, 3.5rem); }
+main, section, #contact, :focus-visible { scroll-margin-top: calc(var(--nav-height) + 1.25rem); }
+main > section + section { margin-top: var(--chapter); }
+h2 {
+  font-size: clamp(1.65rem, 2.12vw, 2.05rem);
+  font-weight: 610;
+  line-height: 1.2;
+  letter-spacing: -.04em;
+}
+.section-heading, .publication-tools, .site-footer {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: .5rem 1rem;
+}
+.plain-link, .news-toggle, .apply, .menu-toggle, .profiles a, .mail-links a, .copy, .shortcuts a {
+  display: inline-flex;
+  align-items: center;
+  gap: .5rem;
+  font-weight: 540;
+  min-height: 44px;
+}
+.plain-link, .news-toggle { color: var(--purple); font-size: .95rem; }
+.plain-link svg, .news-toggle svg { width: 1rem; height: 1rem; }
+
+/* The contact column stays available while reading a publication. */
+.profile {
+  grid-area: profile;
+  position: sticky;
+  top: 0;
+  min-height: 100svh;
+  padding: clamp(2rem, 6vh, 4.5rem) clamp(1.75rem, 7.5vw - 3.25rem, 4rem) 2rem;
+  display: flex;
+  flex-direction: column;
+  gap: clamp(1.6rem, 4.5vh, 3.5rem);
+  background: var(--rail);
+  isolation: isolate;
+}
+.profile::before {
+  content: "";
+  position: absolute;
+  inset: auto 0 0;
+  height: min(37svh, max(9rem, 100svh - 35.5rem));
+  background: url("images/terrain.webp") center top / cover no-repeat;
+  mask-image: linear-gradient(transparent, black 58%);
+  opacity: .8;
+  z-index: -1;
+  pointer-events: none;
+}
+.profile-body, .hiring { width: min(100%, 20rem); margin-left: auto; }
+.identity img {
+  width: clamp(4.5rem, 9.5vh, 6rem);
+  border-radius: 50%;
+  margin-bottom: 1.25rem;
+}
+h1 {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: .1em .44em;
+  font-size: clamp(2rem, 2.8vw, 2.65rem);
+  font-weight: 620;
+  line-height: 1.15;
+  letter-spacing: -.05em;
+}
+h1 span {
+  font: 500 .63em/1 "PingFang SC", "Microsoft YaHei", system-ui, sans-serif;
+  color: var(--text);
+  letter-spacing: .06em;
+  white-space: nowrap;
+}
+.role, .affiliation { font-size: clamp(1rem, 1.2vw, 1.125rem); line-height: 1.5; letter-spacing: -.015em; }
+.role { margin-top: .75rem; font-weight: 520; }
+.affiliation { color: var(--purple); }
+.contact { margin-top: 1.35rem; }
+.mail-links { font-style: normal; }
+.mail-links > div { display: flex; align-items: center; gap: .25rem; position: relative; }
+.mail-links a {
+  font-size: .965rem;
+  letter-spacing: -.01em;
+  color: var(--text);
+  min-height: 36px;
+  font-weight: 445;
+  overflow-wrap: anywhere;
+  gap: .65rem;
+}
+.mail-links svg { color: var(--muted); width: 1.06rem; height: 1.06rem; }
+.copy { justify-content: center; width: 36px; min-height: 36px; flex-shrink: 0; }
+.copy svg { color: #9898b7; width: 1rem; height: 1rem; }
+.copy-status:not(:empty) {
+  position: absolute;
+  bottom: 94%;
+  right: 0;
+  background: var(--ink);
+  color: var(--bg);
+  font-size: .875rem;
+  padding: .2rem .7rem;
+  border-radius: .4rem;
+  z-index: 1;
+}
+.profiles { display: flex; gap: .1rem .75rem; justify-content: space-between; max-width: 18.5rem; flex-wrap: wrap; margin-top: .5rem; }
+.profiles a { font-size: .91rem; gap: .38rem; }
+.profiles svg { width: 1.1rem; height: 1.1rem; }
+.hiring { padding-top: clamp(1.5rem, 3.8vh, 3rem); border-top: 1px solid var(--line); }
+.hiring h2 { font-size: 1.35rem; letter-spacing: -.03em; }
+.hiring p { font-size: 1rem; line-height: 1.58; letter-spacing: -.008em; color: var(--text); margin-block: .7rem 1.15rem; text-wrap: pretty; }
+.apply {
+  color: #1b152b;
+  background: #e1d6ff;
+  font-size: .94rem;
+  font-weight: 620;
+  padding: .56rem 1.15rem;
+  border-radius: 2rem;
 }
 
-/* --- 动态背景 --- */
-.ambient-light {
-    position: fixed;
-    border-radius: 50%;
-    filter: blur(120px);
-    z-index: -2;
-    opacity: 0.6;
-    animation: float 10s infinite ease-in-out;
+/* Navigation and biography */
+.site-header {
+  grid-area: header;
+  position: sticky;
+  top: 0;
+  z-index: 5;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  height: var(--nav-height);
+  background: var(--bg);
+  border-bottom: 1px solid var(--line);
+  font-size: .96rem;
+  font-weight: 515;
+  color: var(--muted);
+}
+.menu-toggle, .shortcuts { display: none; }
+#main-nav { display: flex; gap: clamp(1rem, 2.6vw, 2.8rem); height: 100%; }
+#main-nav a { display: flex; align-items: center; position: relative; }
+#main-nav [aria-current] { color: var(--ink); }
+#main-nav [aria-current]::after {
+  content: "";
+  position: absolute;
+  inset: auto 0 -1px;
+  height: 2px;
+  background: var(--purple);
+}
+.biography p {
+  color: var(--text);
+  font-size: clamp(1.04rem, 1.29vw, 1.19rem);
+  letter-spacing: -.009em;
+  line-height: 1.65;
+  max-width: 78ch;
+  text-wrap: pretty;
+  margin-top: 1rem;
+}
+.biography h2 { margin-bottom: 1.25rem; }
+.biography strong { font-weight: 585; color: var(--ink); }
+.biography a, .news-list a, .publication-links a { color: var(--purple); font-weight: 570; }
+.biography a { white-space: nowrap; }
+
+/* Selected work. Show the film controls only after playback starts. */
+.projects .section-heading { margin-bottom: 1.4rem; }
+.project-controls { display: none; gap: .55rem; }
+.project-controls button {
+  width: 40px;
+  height: 40px;
+  display: grid;
+  place-items: center;
+  border: 1px solid #ffffff35;
+  border-radius: 50%;
+}
+.project-controls button:disabled { opacity: .4; }
+.project-controls button:first-child svg { transform: rotate(180deg); }
+.work-strip {
+  display: grid;
+  grid-template-columns: repeat(12, minmax(0, 1fr));
+  gap: clamp(.85rem, 1.35vw, 1.4rem);
+}
+.grid-flow-dense { grid-auto-flow: dense; }
+.preview { grid-column: span 4; min-width: 0; }
+.video-frame {
+  position: relative;
+  border-radius: var(--radius);
+  overflow: hidden;
+  background: var(--surface);
+  isolation: isolate;
+}
+.preview-media { width: 100%; aspect-ratio: 16 / 9; object-fit: contain; }
+.preview-lead .video-frame:has(.play-preview:not([hidden]))::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  background: center / cover url("images/abot-world-0-5-cover.webp");
+  filter: blur(12px) brightness(.65);
+}
+.play-preview {
+  display: flex;
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  align-items: flex-start;
+  justify-content: flex-end;
+  padding: .6rem;
+  color: white;
+  background: linear-gradient(220deg, #08081658, transparent 30%);
+}
+.play-preview:focus-visible { outline-offset: -4px; border-radius: inherit; }
+.play-preview:disabled { cursor: wait; }
+.play-label {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  min-height: 34px;
+  min-width: 34px;
+  padding: .45rem .85rem;
+  gap: .5rem;
+  border-radius: 3rem;
+  color: #fff;
+  font-weight: 600;
+  font-size: .875rem;
+  border: 1px solid #ffffff55;
+  background: #10101ea1;
+  backdrop-filter: blur(10px);
+}
+.play-label::before {
+  content: "";
+  width: .78rem;
+  height: .85rem;
+  margin-left: 2px;
+  background: currentColor;
+  clip-path: polygon(6% 0, 100% 50%, 6% 100%);
+}
+.play-preview:not(:disabled, .retry) .play-text { display: none; }
+.play-preview:not(:disabled, .retry) .play-label { padding: 0; }
+.play-preview:hover .play-label, .play-preview:focus-visible .play-label { background: var(--ink); color: var(--bg); }
+.preview-caption { display: grid; gap: .15rem; padding-top: .75rem; font-size: .94rem; text-wrap: pretty; line-height: 1.45; color: var(--muted); }
+.preview-link {
+  display: flex;
+  align-items: center;
+  gap: .42rem;
+  width: fit-content;
+  font-size: clamp(1.06rem, 1.38vw, 1.3rem);
+  font-weight: 610;
+  letter-spacing: -.035em;
+  color: var(--ink);
+  line-height: 1.45;
+}
+.preview-link span { font-size: .8em; font-weight: 450; color: var(--purple); }
+
+/* Dates and appointments */
+.news-toggle svg { transform: rotate(90deg); }
+.news-toggle[aria-expanded="true"] svg { transform: rotate(-90deg); }
+.news-list, .experience-list { padding: 0; list-style: none; margin-top: 1.25rem; }
+.news-list li, .experience-list li {
+  display: grid;
+  grid-template-columns: 7.5rem minmax(0, 1fr);
+  gap: .2rem 1.5rem;
+  align-items: baseline;
+}
+.news-list, .experience-list { display: grid; gap: 1.2rem; }
+time, .experience-date, .publication-venue {
+  font-size: .92rem;
+  font-weight: 500;
+  font-variant-numeric: tabular-nums;
+  color: var(--muted);
+}
+.news-list p, .experience-list p { color: var(--text); font-size: clamp(1rem, 1.18vw, 1.0625rem); text-wrap: pretty; }
+.experience-list { margin-top: 1.6rem; }
+.experience-list h3 { font-size: 1.18rem; letter-spacing: -.022em; font-weight: 590; line-height: 1.4; }
+.experience-list p { margin-top: .22rem; color: var(--muted); }
+
+/* Publications */
+.publication-tools { margin-top: 1.1rem; color: var(--muted); font-size: .93rem; }
+.publication-tools strong { color: var(--text); font-weight: 570; }
+.filters { display: flex; align-items: center; gap: .2rem 1.45rem; flex-wrap: wrap; }
+.filters button {
+  position: relative;
+  font-size: .95rem;
+  font-weight: 540;
+  min-height: 44px;
+}
+.filters button[aria-pressed="true"] { color: var(--purple); }
+.filters button[aria-pressed="true"]::after {
+  content: "";
+  position: absolute;
+  inset: auto 0 -1px;
+  height: 2px;
+  background: currentColor;
+}
+.publication {
+  display: grid;
+  grid-template-columns: 31% minmax(0, 1fr);
+  gap: 1rem clamp(1.35rem, 2vw, 2rem);
+  align-items: start;
+  padding-block: 1.85rem;
+  border-top: 1px solid var(--line);
+}
+.paper-visual {
+  display: block;
+  overflow: hidden;
+  border-radius: var(--radius);
+  background: var(--surface);
+  aspect-ratio: 16 / 9;
+  margin-top: .2rem;
+}
+.paper-visual img { height: 100%; width: 100%; object-fit: cover; }
+.publication-venue { color: var(--cyan); font-weight: 555; margin-bottom: .35rem; }
+.publication-title {
+  font-size: clamp(1.125rem, 1.46vw, 1.375rem);
+  letter-spacing: -.025em;
+  font-weight: 595;
+  line-height: 1.35;
+  text-wrap: pretty;
+  overflow-wrap: anywhere;
+}
+.authors, .publication-role { color: var(--muted); line-height: 1.53; margin-top: .65rem; }
+.authors strong { color: var(--ink); font-weight: 640; }
+.publication-role { font-size: .9rem; margin-top: .3rem; }
+.publication-links { display: flex; flex-wrap: wrap; gap: .25rem 1.35rem; margin-block: .25rem -.7rem; }
+.publication-links a { display: inline-flex; align-items: center; min-height: 44px; font-size: .95rem; }
+.site-footer {
+  grid-area: footer;
+  padding-block: 1.55rem;
+  border-top: 1px solid var(--line);
+  color: var(--muted);
+  font-size: .91rem;
+}
+.site-footer nav { display: flex; gap: 1.4rem; }
+.site-footer a { display: inline-flex; align-items: center; min-height: 44px; gap: .35rem; }
+a:hover, .mail-links a:hover, button:enabled:hover, .copy:hover svg, #main-nav a:hover { color: var(--cyan); }
+.apply:hover { color: var(--bg); background: var(--ink); }
+.biography a:hover, .publication-links a:hover, .news-list a:hover { text-decoration: underline; }
+
+@media (prefers-reduced-motion: no-preference) {
+  html { scroll-behavior: smooth; }
+  a, button, .play-label, .copy svg { transition: color .18s, background-color .18s; }
+  .paper-visual img, .play-label { transition: transform .4s cubic-bezier(.2,.65,.27,1); }
+  .paper-visual:hover img { transform: scale(1.04); }
+  .play-preview:hover .play-label { transform: scale(1.06); }
+}
+@media (max-height: 52rem) and (min-width: 62rem) {
+  .profile { padding-top: 1.75rem; gap: 1.35rem; }
+  .identity img { margin-bottom: .95rem; width: 4rem; }
+  .contact { margin-top: .9rem; }
+  .hiring { padding-top: 1.35rem; }
+  .profile::before { height: min(29vh, max(7rem, 100svh - 30rem)); }
+}
+@media (max-height: 39rem) {
+  .profile { position: relative; }
+  .profile::before { opacity: .28; }
 }
 
-.ambient-light.one {
-    top: -10%;
-    left: -10%;
-    width: 50vw;
-    height: 50vw;
-    background: radial-gradient(circle, var(--accent-primary), transparent);
-}
-
-.ambient-light.two {
-    bottom: -10%;
-    right: -10%;
-    width: 60vw;
-    height: 60vw;
-    background: radial-gradient(circle, #2d005f, transparent);
-    animation-delay: -5s;
-}
-
-.grid-overlay {
-    position: fixed;
-    top: 0; left: 0; width: 100%; height: 100%;
-    background-image: 
-        linear-gradient(var(--glass-border) 1px, transparent 1px),
-        linear-gradient(90deg, var(--glass-border) 1px, transparent 1px);
-    background-size: 50px 50px;
-    z-index: -1;
-    opacity: 0.15;
-    mask-image: radial-gradient(circle at center, black 40%, transparent 100%);
-}
-
-@keyframes float {
-    0%, 100% { transform: translate(0, 0); }
-    50% { transform: translate(30px, 50px); }
-}
-
-/* --- 布局 --- */
-.main-container {
-    max-width: 1200px;
-    margin: 0 auto;
-    padding: 2rem;
+/* The same profile becomes a compact masthead on smaller screens. */
+@container page (width < 62rem) {
+  body {
+    --nav-height: 3.8rem;
+    grid-template-columns: minmax(0, 1fr);
+    grid-template-areas: "header" "profile" "main" "footer";
+    grid-template-rows: repeat(4, auto);
+  }
+  .profile {
+    position: relative;
+    min-height: 0;
     display: grid;
-    grid-template-columns: 320px 1fr;
-    gap: 2rem;
-}
-
-@media (max-width: 850px) {
-    .main-container { grid-template-columns: 1fr; }
-}
-
-/* --- 毛玻璃通用样式 --- */
-.glass {
-    background: var(--glass-bg);
-    backdrop-filter: blur(20px);
-    -webkit-backdrop-filter: blur(20px);
-    border: 1px solid var(--glass-border);
-    border-radius: 20px;
-}
-
-.glass-panel {
-    background: rgba(15, 15, 20, 0.4);
-    backdrop-filter: blur(10px);
-    border: 1px solid var(--glass-border);
-    border-radius: 16px;
-    padding: 2rem;
-    margin-bottom: 2rem;
-    transition: transform 0.3s ease, border-color 0.3s ease;
-}
-
-.glass-panel:hover {
-    border-color: rgba(112, 0, 255, 0.3);
-}
-
-.glass-panel a {
-    color: var(--accent-secondary); /* #00f0ff 霓虹蓝 */
-    font-weight: 700;
-    text-shadow: 0 0 10px rgba(0, 240, 255, 0.3); /* 柔和的光晕 */
-    letter-spacing: 0.5px;
-}
-
-/* --- 侧边栏 --- */
-.profile-card {
-    position: sticky;
-    top: 2rem;
-    padding: 2.5rem;
-    text-align: center;
-    height: fit-content;
-}
-
-.avatar-container {
-    width: 140px;
-    height: 140px;
-    margin: 0 auto 1.5rem;
-    position: relative;
-    padding: 5px;
-    border-radius: 50%;
-    background: linear-gradient(135deg, var(--accent-primary), var(--accent-secondary));
-}
-
-.avatar-container img {
-    width: 100%;
+    grid-template-columns: 1.18fr 1fr;
+    gap: 2.25rem;
+    padding: 2rem var(--gutter) 1.7rem;
+  }
+  .profile-body, .hiring { width: 100%; margin: 0; }
+  .profile::before {
+    inset: 0;
     height: 100%;
-    object-fit: cover;
-    border-radius: 50%;
-    border: 4px solid var(--bg-dark);
+    background-position: center;
+    background-size: cover;
+    opacity: .55;
+    mask-image: linear-gradient(160deg, transparent 38%, #0004 69%, #000 100%);
+  }
+  .identity { display: flex; gap: 1rem; align-items: center; }
+  .identity img { width: clamp(3.5rem, 8vw, 4.65rem); margin: 0; }
+  .role { margin-top: .35rem; }
+  .role, .affiliation { font-size: .975rem; }
+  .contact { margin-top: 1rem; }
+  .profiles { margin-top: .35rem; }
+  .hiring { border: 0; padding: .25rem 0 0; align-self: center; }
+  .site-header { width: 100%; margin: 0; padding-inline: var(--gutter); }
+  #main-nav { gap: clamp(1rem, 4vw, 2.75rem); }
+  .shortcuts { display: flex; gap: 1.2rem; }
+  .shortcuts a { color: var(--purple); }
+  .shortcuts a:first-child { display: none; }
+  main { padding-top: 2.25rem; }
+  .biography p { max-width: none; }
 }
 
-.profile-header h1 {
-    font-family: var(--font-heading);
-    font-size: 1.8rem;
-    font-weight: 700;
-    margin-bottom: 0.5rem;
-    letter-spacing: -0.5px;
-}
-
-.profile-header .title {
-    color: var(--accent-secondary);
-    font-family: var(--font-heading);
-    font-size: 0.9rem;
-    letter-spacing: 1px;
-    text-transform: uppercase;
-    margin-bottom: 1.5rem;
-}
-
-.social-links a {
-    color: var(--text-muted);
-    font-size: 1.2rem;
-    margin: 0 10px;
-    transition: color 0.3s, transform 0.3s;
-    display: inline-block;
-}
-
-.social-links a:hover {
-    color: var(--text-main);
-    transform: translateY(-3px);
-}
-
-.contact-mini {
-    margin-top: 2rem;
-    padding-top: 2rem;
-    border-top: 1px solid var(--glass-border);
-    font-size: 0.9rem;
-    color: var(--text-muted);
-}
-
-/* 可选：增加多行邮箱之间的间距 */
-.contact-mini p {
-    margin-bottom: 0.5rem; /* 每行邮箱之间隔开一点 */
-}
-
-/* 确保之前的样式依然生效 */
-.contact-mini a {
-    color: var(--text-muted);
-    text-decoration: none;
-    transition: color 0.3s ease;
-}
-
-.contact-mini a:hover {
-    color: var(--text-main);
-}
-
-/* --- 内容区域 --- */
-.section-title {
-    font-family: var(--font-heading);
-    font-size: 1.5rem;
-    margin-bottom: 1.5rem;
-    display: flex;
-    align-items: center;
-    gap: 10px;
-}
-
-.icon-box {
-    display: inline-flex;
-    align-items: center;
-    justify-content: center;
-    width: 36px;
-    height: 36px;
-    background: rgba(255,255,255,0.05);
-    border-radius: 8px;
-    color: var(--accent-secondary);
-    font-size: 1rem;
-}
-
-.subtitle {
-    font-size: 0.8rem;
-    color: var(--text-muted);
-    font-weight: 400;
-    margin-left: auto;
-    font-family: var(--font-body);
-}
-
-.text-content {
-    color: #ccc;
-    font-size: 1.05rem;
-}
-
-/* 招聘章节的特殊光效：微弱的紫色/蓝色呼吸灯边框 */
-@keyframes border-pulse {
-    0% { border-color: rgba(112, 0, 255, 0.3); box-shadow: 0 0 15px rgba(112, 0, 255, 0.1); }
-    50% { border-color: rgba(0, 240, 255, 0.5); box-shadow: 0 0 25px rgba(0, 240, 255, 0.2); }
-    100% { border-color: rgba(112, 0, 255, 0.3); box-shadow: 0 0 15px rgba(112, 0, 255, 0.1); }
-}
-
-.hiring-glow {
-    animation: border-pulse 4s infinite ease-in-out;
-    border-width: 2px; /* 比普通卡片边框稍微粗一点 */
-}
-
-/* 招聘按钮样式 */
-.hiring-btn {
-    display: inline-block;
-    margin-top: 1rem;
-    padding: 0.8rem 1.5rem;
-    background: linear-gradient(135deg, var(--accent-primary), #4e00b3);
-    color: #fff;
-    font-weight: 600;
-    border-radius: 30px; /* 圆角按钮 */
-    text-decoration: none;
-    transition: all 0.3s ease;
-    box-shadow: 0 4px 15px rgba(112, 0, 255, 0.3);
-}
-
-.hiring-btn:hover {
-    transform: translateY(-2px);
-    box-shadow: 0 6px 20px rgba(112, 0, 255, 0.5);
-    background: linear-gradient(135deg, #8a2be2, var(--accent-primary));
-}
-
-.hiring-btn i {
-    margin-right: 8px;
-}
-
-/* 让加粗的关键词变成霓虹蓝，并带一点微光 */
-#join-us-text strong {
-    color: var(--accent-secondary); /* #00f0ff 霓虹蓝 */
-    font-weight: 700;
-    text-shadow: 0 0 10px rgba(0, 240, 255, 0.3); /* 柔和的光晕 */
-    letter-spacing: 0.5px;
-}
-
-/* 稍微增加该段落的行高和字号，让它读起来更像是一份邀请函 */
-#join-us-text p {
-    font-size: 1.1rem;
-    line-height: 1.8;
-    color: #e0e0e0; /* 比普通正文稍微亮一点 */
-}
-
-/* 强制招聘按钮内的文字为白色，去除霓虹光晕 */
-#join-us-text .hiring-btn,
-#join-us-text .hiring-btn strong,
-#join-us-text .hiring-btn i {
-    color: #ffffff !important;  /* 强制白色 */
-    text-shadow: none !important; /* 去除霓虹光晕 */
-}
-
-/* --- News Timeline --- */
-.timeline-item {
-    display: flex;
-    gap: 1.5rem;
-    padding: 1rem 0;
-    border-bottom: 1px solid rgba(255,255,255,0.03);
-}
-
-.timeline-item:last-child { border-bottom: none; }
-
-.news-date {
-    font-family: var(--font-heading);
-    color: var(--accent-secondary);
-    font-size: 0.85rem;
-    min-width: 80px;
-    padding-top: 3px;
-}
-
-.news-content {
-    font-size: 0.95rem;
-}
-
-/* --- Experience --- */
-.job-item {
-    margin-bottom: 1.5rem;
-}
-.job-header {
-    display: flex;
-    justify-content: space-between;
-    margin-bottom: 0.3rem;
-}
-.job-role { font-weight: 600; color: #fff; }
-.job-year { color: var(--text-muted); font-size: 0.9rem; }
-.job-company { color: var(--accent-primary); font-size: 0.95rem; }
-
-/* --- Papers (Bibtex Render) --- */
-.filter-bar {
-    margin-bottom: 1.5rem;
-}
-.filter-bar button {
-    background: transparent;
-    border: 1px solid var(--glass-border);
-    color: var(--text-muted);
-    padding: 5px 15px;
-    border-radius: 20px;
-    cursor: pointer;
-    font-size: 0.85rem;
-}
-.filter-bar button.active {
-    background: var(--accent-primary);
-    color: white;
-    border-color: var(--accent-primary);
-}
-
-.paper-item {
-    position: relative;
-    padding: 1.2rem;
-    background: var(--card-hover);
-    border-radius: 12px;
-    margin-bottom: 1rem;
-    border-left: 3px solid transparent;
-    transition: all 0.3s ease;
-}
-
-.paper-item:hover {
-    background: rgba(255,255,255,0.08);
-    border-left-color: var(--accent-secondary);
-    transform: translateX(5px);
-}
-
-/* 稍微调整一下标题，确保和年份搭配更和谐 */
-.paper-title {
-    font-size: 1.1rem;
-    font-weight: 600;
-    color: #fff;
-    margin-bottom: 0.5rem;
-    line-height: 1.5;
-    /* 移除之前的 padding-right，因为现在是自动环绕了 */
-    padding-right: 0; 
-}
-
-.paper-authors {
-    font-size: 0.9rem;
-    color: #bbb;
-    margin-bottom: 0.4rem;
-}
-
-/* Highlight user name */
-.me {
-    color: var(--accent-secondary);
-    font-weight: 600;
-}
-
-.paper-venue {
-    font-family: var(--font-serif);
-    font-size: 0.85rem;
-    color: var(--accent-primary);
-    font-style: italic;
-}
-
-
-/* 新的年份样式：右浮动艺术字，文字会自动环绕，不再重叠 */
-.paper-year {
-    float: right;                /* 让年份浮动到右边 */
-    font-family: var(--font-heading);
-    font-size: 2.5rem;           /* 字体放大，更有冲击力 */
-    font-weight: 700;
-    color: var(--accent-secondary); /* 使用霓虹蓝 */
-    opacity: 0.15;               /* 降低不透明度，不抢视觉重心 */
-    line-height: 1;              /* 紧凑行高 */
-    margin-left: 1rem;           /* 左边留出空隙 */
-    margin-bottom: 0.5rem;       /* 下边留出空隙 */
-    position: static;            /* !!! 重要：取消 absolute 定位 */
-    pointer-events: none;        /* 鼠标穿透，不影响点击 */
-}
-
-/* --- 新增交互样式 --- */
-
-/* 当卡片可以点击时，鼠标变为小手，并且边框发光更明显 */
-.paper-item.clickable-paper {
-    cursor: pointer;
-}
-
-.paper-item.clickable-paper:hover {
-    border-left-color: var(--accent-secondary); /* 霓虹蓝 */
-    box-shadow: 0 5px 20px rgba(0, 240, 255, 0.1);
-}
-
-/* --- 新增：独立的 Role 标签样式 --- */
-
-.paper-role-container {
-    margin-bottom: 0.6rem; /* 与下方作者名的间距 */
-    display: flex;
-    align-items: center;
-}
-
-.role-badge {
-    display: inline-flex;
-    align-items: center;
-    gap: 6px;
-    
-    font-size: 0.75rem;
-    font-weight: 600;
-    text-transform: uppercase; /* 全大写看起来更像标签 */
-    letter-spacing: 0.5px;
-    
-    /* 胶囊背景：深紫色背景，带一点透明度 */
-    background: rgba(112, 0, 255, 0.15);
-    color: #d8ccff; /* 浅紫色文字 */
-    border: 1px solid rgba(112, 0, 255, 0.3); /* 细微描边 */
-    
-    padding: 4px 10px;
-    border-radius: 12px; /* 圆角胶囊 */
-    
-    /* 增加一点发光感 */
-    box-shadow: 0 2px 10px rgba(112, 0, 255, 0.05);
-    transition: all 0.3s ease;
-}
-
-/* 悬停卡片时，标签稍微亮一点 */
-.paper-item:hover .role-badge {
-    background: rgba(112, 0, 255, 0.25);
-    border-color: rgba(112, 0, 255, 0.5);
-    color: #fff;
-}
-
-.role-badge i {
-    font-size: 0.7rem;
-    opacity: 0.7;
-}
-
-/* 链接小图标样式 */
-.link-icon {
-    font-size: 0.8rem;
-    margin-left: 8px;
-    color: var(--accent-secondary);
-    opacity: 0.7;
-    transition: opacity 0.3s;
-    vertical-align: middle;
-}
-
-.paper-item:hover .link-icon {
-    opacity: 1;
-}
-
-/* --- Footer --- */
-.footer {
-    text-align: center;
-    color: var(--text-muted);
-    font-size: 0.8rem;
-    padding: 1rem;
-}
-
-/* --- Footer Map 样式 --- */
-.visitor-map-container {
-    margin-top: 1.5rem;
-    display: flex;
-    justify-content: center;
-    opacity: 0.7; /* 默认稍微透明一点，不抢视觉 */
-    transition: opacity 0.3s ease;
-}
-
-.visitor-map-container:hover {
-    opacity: 1; /* 鼠标放上去变亮 */
-}
-
-/* 针对图片做一些限制，防止在大屏上过大 */
-.visitor-map-container img {
-    max-width: 300px; /* 限制最大宽度 */
+@container page (width < 44rem) {
+  body { --nav-height: 3.5rem; --chapter: 2.9rem; }
+  .menu-toggle { display: inline-flex; color: var(--ink); }
+  .shortcuts a:first-child { display: inline-flex; color: var(--ink); }
+  #main-nav {
+    position: absolute;
+    inset: 100% 0 auto;
     height: auto;
-    box-shadow: 0 4px 15px rgba(0,0,0,0.2); /* 加点阴影 */
+    flex-direction: column;
+    gap: 0;
+    align-items: start;
+    background: var(--bg);
+    padding: .5rem var(--gutter) 1rem;
+    border-bottom: 1px solid var(--line);
+  }
+  #main-nav a { min-height: 44px; }
+  #main-nav [aria-current] { color: var(--purple); }
+  #main-nav [aria-current]::after, .menu-toggle[aria-expanded="false"] + #main-nav { display: none; }
+  .site-header:has(.menu-toggle[hidden]) { height: auto; }
+  .menu-toggle[hidden] + #main-nav { position: static; padding-inline: 0; flex-flow: row wrap; column-gap: 1rem; border: none; }
+  .site-header:has(.menu-toggle[hidden]) .shortcuts { display: none; }
+  .profile { grid-template-columns: 1fr; gap: 1.15rem; padding-block: 1.65rem; }
+  .profile::before { background-size: cover; background-position: right center; opacity: .42; }
+  .identity img { width: clamp(3.5rem, 16vw, 4.5rem); }
+  .contact { margin-top: .8rem; }
+  .profiles { gap: .15rem .75rem; }
+  .hiring {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    padding-top: 1rem;
+    border-top: 1px solid var(--line);
+    gap: .55rem;
+  }
+  .hiring p { flex-basis: 100%; order: 1; margin: 0; }
+  .apply { padding: .45rem .9rem; min-height: 39px; font-size: .89rem; }
+  .apply svg { width: 1rem; height: 1rem; }
+  .hiring h2 { font-size: 1.25rem; }
+  .biography p { font-size: 1rem; }
+  .biography h2 { margin-bottom: 1rem; }
+  main { padding-top: 2rem; }
+  .projects .section-heading { margin-bottom: 1rem; gap: .5rem; }
+  .project-controls { display: flex; }
+  .work-strip {
+    display: flex;
+    overflow-x: auto;
+    scroll-snap-type: x mandatory;
+    scrollbar-width: none;
+    padding-block: .3rem;
+  }
+  .preview { flex: none; width: 100%; scroll-snap-align: start; }
+  .preview-caption { font-size: 1rem; }
+  .preview-link { font-size: 1.22rem; }
+  .preview-link:focus-visible { outline-offset: -2px; }
+  .play-label { min-width: 40px; min-height: 40px; }
+  .news-list li, .experience-list li { grid-template-columns: 1fr; }
+  .news-list, .experience-list { gap: 1.4rem; margin-top: 1.1rem; }
+  time, .experience-date { font-size: .875rem; }
+  .publication-tools { margin-top: .5rem; }
+  .publication-tools p { order: -1; width: 100%; }
+  .filters { gap: .1rem clamp(.625rem, 4vw, 1.4rem); }
+  .filters button { font-size: .9rem; }
+  .publication { grid-template-columns: 1fr; padding-block: 1.55rem; }
+  .publication-title { font-size: 1.2rem; }
+  .paper-visual { margin: 0; }
+  .site-footer { gap: 0 1rem; }
+}
+@container page (width < 24rem) {
+  .identity { gap: .65rem; }
+  .identity img { width: 3.1rem; }
+  h1 { font-size: 1.7rem; }
+  .role, .affiliation { font-size: .9rem; text-wrap: balance; }
+  .projects h2 { font-size: 1.38rem; }
+  .project-controls button { width: 34px; height: 34px; }
+  .project-controls { gap: .3rem; }
+  .profiles { gap: .15rem .55rem; }
+  .filters { gap: .2rem .625rem; }
+  .filters button { font-size: .84rem; }
+  .hiring h2 { font-size: 1.12rem; }
+}
+
+@container page (width < 18.5rem) {
+  .shortcuts { gap: .6rem; }
+  .shortcuts a:first-child { display: none; }
+  .identity img, .mail-links a svg { display: none; }
+  .profiles { display: grid; grid-template-columns: 1fr 1fr; }
+  .menu-toggle, .shortcuts { font-size: .88rem; }
+  .hiring p { order: 0; }
+  .filters { gap: 0 1rem; }
+  .projects .section-heading { justify-content: start; }
 }

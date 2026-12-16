@@ -1,119 +1,480 @@
 <!DOCTYPE html>
 <html lang="en">
-
 <head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Frank Jiang | AI Researcher</title>
-    <!-- 引入谷歌字体 -->
-    <link rel="preconnect" href="https://fonts.googleapis.com">
-    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link
-        href="https://fonts.googleapis.com/css2?family=Cinzel:wght@400;700&family=Inter:wght@300;400;600&family=Space+Grotesk:wght@300;500;700&display=swap"
-        rel="stylesheet">
-    <!-- 图标库 -->
-    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
-
-    <link rel="stylesheet" href="style.css">
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Frank Jiang | AI Researcher</title>
+  <meta name="description" content="Frank (Fan) Jiang leads the Fantasy AIGC and ABot-World teams at AMAP, Alibaba. Biography, open positions, research on generative AI and general-purpose world models, and selected publications.">
+  <meta name="theme-color" content="#0c0c14">
+  <meta property="og:type" content="website">
+  <meta property="og:title" content="Frank Jiang | AI Researcher">
+  <meta property="og:description" content="Senior AI Researcher and Team Lead at AMAP, Alibaba. Generative AI, human creativity, and physical intelligence.">
+  <meta property="og:url" content="https://frankjiang.github.io/">
+  <meta property="og:image" content="https://frankjiang.github.io/images/terrain.webp">
+  <link rel="canonical" href="https://frankjiang.github.io/">
+  <link rel="icon" href="images/frankjiang.png" type="image/png">
+  <link rel="preload" href="vendor/geist/latin.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="stylesheet" href="style.css?v=20261215-films">
+  <script src="vendor/hls.js-1.7.4/hls.min.js" defer></script>
+  <script src="vendor/gsap-3.15.1/gsap.min.js" defer></script>
+  <script src="vendor/gsap-3.15.1/ScrollTrigger.min.js" defer></script>
+  <script src="script.js?v=20261215-films" defer></script>
 </head>
-
-<body>
-    <!-- 动态背景层 -->
-    <div class="ambient-light one"></div>
-    <div class="ambient-light two"></div>
-    <div class="grid-overlay"></div>
-
-    <div class="main-container">
-        <!-- 侧边导航/个人信息栏 -->
-        <aside class="profile-card glass">
-            <div class="profile-header">
-                <div class="avatar-container">
-                    <!-- 请替换为你的真实照片文件，例如 avatar.jpg -->
-                    <img src="images/frankjiang.png" width="256" alt="Frank Jiang" id="avatar-img">
-                </div>
-                <h1 id="name">Loading...</h1>
-                <p class="title" id="role">Loading...</p>
-
-                <div class="social-links" id="social-links">
-                    <!-- JS将在此插入链接 -->
-                </div>
-            </div>
-
-            <div class="contact-mini" id="email-container">
-                <!-- JS 会自动在这里生成一个或多个邮箱行 -->
-            </div>
-        </aside>
-
-        <!-- 主要内容区域 -->
-        <main class="content-area">
-
-            <!-- 关于我 -->
-            <section id="bio-section" class="glass-panel fade-in">
-                <h2 class="section-title"><span class="icon-box"><i class="fas fa-user-astronaut"></i></span> Biography
-                </h2>
-                <div id="bio-text" class="text-content"></div>
-            </section>
-
-            <!-- 招聘 / 加入我们 -->
-            <section id="join-us-section" class="glass-panel fade-in hiring-glow">
-                <h2 class="section-title">
-                    <span class="icon-box"><i class="fas fa-rocket"></i></span>
-                    Join Us
-                </h2>
-                <div id="join-us-text" class="text-content">
-                    <!-- JS将在此插入内容 -->
-                </div>
-            </section>
-
-            <!-- 近期新闻 -->
-            <section id="news-section" class="glass-panel fade-in">
-                <h2 class="section-title"><span class="icon-box"><i class="fas fa-bolt"></i></span> Recent News</h2>
-                <div class="timeline" id="news-list">
-                    <!-- JS动态生成 -->
-                </div>
-            </section>
-
-            <!-- 职业履历 -->
-            <section id="experience-section" class="glass-panel fade-in">
-                <h2 class="section-title"><span class="icon-box"><i class="fas fa-briefcase"></i></span> Experience</h2>
-                <div class="experience-list" id="experience-list">
-                    <!-- JS动态生成 -->
-                </div>
-            </section>
-
-            <!-- 论文发表 (自动解析 BibTex) -->
-            <section id="publications-section" class="glass-panel fade-in">
-                <h2 class="section-title">
-                    <span class="icon-box"><i class="fas fa-scroll"></i></span> Selected Publications
-                    <span class="subtitle">Auto-generated from Google Scholar</span>
-                </h2>
-                <!-- 排序功能，暂不需要 -->
-                <!-- 
-                <div class="filter-bar">
-                    <span class="filter-label">Sort by:</span>
-                    <button class="active" onclick="renderPublications('year')">Year</button>
-                </div>
-                 -->
-                <div id="paper-list" class="paper-list">
-                    <!-- JS将解析 BibTex 并渲染到这里 -->
-                </div>
-            </section>
-
-            <!-- 找到原来的 footer 部分 -->
-            <footer class="glass-panel footer">
-                <p>&copy; 2026 Frank Jiang. Designed with AI Creativity.</p>
-
-                <!-- 新增：统计挂件容器 -->
-                <div id="visitor-map" class="visitor-map-container"></div>
-            </footer>
-
-        </main>
+<body id="top">
+  <a class="skip-link" href="#main">Skip to content</a>
+  <svg class="icons" aria-hidden="true" xmlns="http://www.w3.org/2000/svg">
+    <symbol id="external" viewBox="0 0 24 24"><path d="M6 18 18 6M6 6h12v12"/></symbol>
+    <symbol id="next" viewBox="0 0 24 24"><path d="m9 5 7 7-7 7"/></symbol>
+    <symbol id="menu-lines" viewBox="0 0 24 24"><path d="M3 6h18M3 12h18M3 18h18"/></symbol>
+    <symbol id="close" viewBox="0 0 24 24"><path d="M5 5l14 14M5 19 19 5"/></symbol>
+    <symbol id="copy" viewBox="0 0 24 24"><rect x="8" y="8" width="13" height="13" rx="2"/><path d="M15 5V4a1 1 0 0 0-1-1H4a1 1 0 0 0-1 1v10a1 1 0 0 0 1 1h1"/></symbol>
+    <symbol id="check" viewBox="0 0 24 24"><path d="m4 12 5 5L20 6"/></symbol>
+    <symbol id="x" viewBox="0 0 24 24"><path d="M3 3h5l13 18h-5L3 3Zm0 18 7.6-8.8M21 3l-7.6 8.8"/></symbol>
+    <symbol id="scholar" viewBox="0 0 24 24"><path fill="currentColor" stroke="none" d="M12 2 0 8l12 6 10-5v7h2V8zM4 12v5.5q8 6 16 0V12l-8 4z"/></symbol>
+    <symbol id="github" viewBox="0 0 24 24"><path fill="currentColor" stroke="none" d="M12 .7a11.6 11.6 0 0 0-3.67 22.61c.58.11.79-.25.79-.56v-2.16c-3.23.7-3.91-1.37-3.91-1.37-.53-1.34-1.29-1.7-1.29-1.7-1.05-.72.08-.71.08-.71 1.17.08 1.78 1.2 1.78 1.2 1.03 1.77 2.71 1.26 3.37.97.1-.75.4-1.26.74-1.55-2.58-.29-5.29-1.29-5.29-5.75 0-1.27.45-2.3 1.2-3.12-.12-.3-.52-1.48.12-3.08 0 0 .97-.31 3.19 1.19a11.1 11.1 0 0 1 5.81 0c2.22-1.5 3.19-1.19 3.19-1.19.64 1.6.24 2.78.12 3.08.74.82 1.19 1.85 1.19 3.12 0 4.47-2.72 5.45-5.31 5.74.42.36.79 1.06.79 2.15v3.18c0 .31.21.68.8.56A11.6 11.6 0 0 0 12 .7Z"/></symbol>
+    <symbol id="mail" viewBox="0 0 24 24"><rect x="2" y="4" width="20" height="16" rx="3"/><path d="m3 6 9 7 9-7"/></symbol>
+  </svg>
+  <aside class="profile" aria-labelledby="name">
+    <div class="profile-body">
+      <div class="identity">
+        <img src="images/frankjiang.png" alt="" width="86" height="86" fetchpriority="high">
+        <div>
+          <h1 id="name">Frank Jiang <span lang="zh-Hans">姜帆</span></h1>
+          <p class="role">Senior AI Researcher &amp; Team Lead</p>
+          <p class="affiliation">AMAP, Alibaba Group</p>
+        </div>
+      </div>
+      <div class="contact" id="contact">
+        <address class="mail-links" aria-label="Contact">
+          <div>
+            <a href="mailto:frank.jf@alibaba-inc.com"><svg aria-hidden="true"><use href="#mail"/></svg>frank.jf@alibaba-inc.com</a>
+            <button class="copy" type="button" aria-label="Copy work email address" title="Copy work email address" hidden><svg aria-hidden="true"><use href="#copy"/></svg></button>
+          </div>
+          <div>
+            <a href="mailto:jiangfan0576@gmail.com"><svg aria-hidden="true"><use href="#mail"/></svg>jiangfan0576@gmail.com</a>
+            <button class="copy" type="button" aria-label="Copy personal email address" title="Copy personal email address" hidden><svg aria-hidden="true"><use href="#copy"/></svg></button>
+          </div>
+        </address>
+        <div class="profiles">
+          <a href="https://scholar.google.com/citations?user=vGy7egcAAAAJ" aria-label="Google Scholar"><svg aria-hidden="true"><use href="#scholar"/></svg>Scholar</a>
+          <a href="https://github.com/frankjiang"><svg aria-hidden="true"><use href="#github"/></svg>GitHub</a>
+          <a href="https://x.com/frank_jiang0576" aria-label="X"><svg aria-hidden="true"><use href="#x"/></svg></a>
+          <a href="https://www.xiaohongshu.com/user/profile/6212cba8000000001000fd98">RedNote</a>
+        </div>
+      </div>
     </div>
+    <section class="hiring" id="join-us-section" aria-labelledby="join-title">
+      <h2 id="join-title">Join my team</h2>
+      <p>We’re hiring research scientists, engineers, and interns in world modeling, video generation, and physical AI.</p>
+      <a class="apply" href="mailto:frank.jf@alibaba-inc.com?subject=Research%20opportunities"><svg aria-hidden="true"><use href="#mail"/></svg>Email your CV</a>
+    </section>
+  </aside>
 
-    <!-- 数据文件 -->
-    <script src="data.js"></script>
-    <!-- 逻辑文件 -->
-    <script src="script.js"></script>
+  <header class="site-header">
+    <button type="button" class="menu-toggle" aria-expanded="false" aria-controls="main-nav" hidden><svg aria-hidden="true"><use href="#menu-lines"/></svg>Menu</button>
+    <nav id="main-nav" aria-label="Main navigation">
+      <a href="#top" aria-current="location">Overview</a>
+      <a href="#projects">Projects</a>
+      <a href="#news-section">News</a>
+      <a href="#experience-section">Experience</a>
+      <a href="#publications-section">Publications</a>
+    </nav>
+    <div class="shortcuts">
+      <a href="#contact">Contact</a>
+      <a href="#join-us-section">Join my team</a>
+    </div>
+  </header>
+
+  <main id="main">
+    <section class="biography" id="bio-section" aria-labelledby="bio-title">
+      <h2 id="bio-title">Biography</h2>
+      <p>I lead the <a href="https://fantasy-amap.github.io/">Fantasy AIGC</a> and <a href="https://amap-cvlab.github.io/ABot-World/">ABot-World</a> teams at AMAP, Alibaba.</p>
+      <p>I am fascinated by the <strong>limits of machine intelligence</strong> and how we might extend them beyond the collective experience of humanity. My research explores how AI can acquire knowledge through <strong>imagination, simulation, and interaction with the physical world</strong>.</p>
+    </section>
+
+    <section class="projects" id="projects" aria-labelledby="projects-title">
+      <div class="section-heading">
+        <h2 id="projects-title">Selected projects</h2>
+        <div class="project-controls" hidden>
+          <button type="button" aria-label="Previous project" aria-controls="films" disabled><svg aria-hidden="true"><use href="#next"/></svg></button>
+          <button type="button" aria-label="Next project" aria-controls="films"><svg aria-hidden="true"><use href="#next"/></svg></button>
+        </div>
+      </div>
+      <div class="work-strip grid-flow-dense" id="films" aria-label="Selected research films">
+        <figure class="preview preview-lead">
+          <div class="video-frame">
+            <video class="preview-media" controls playsinline preload="none" width="1280" height="720"
+              poster="images/abot-world-0-5-cover.webp"
+              data-hls="https://amap-cvlab.oss-cn-zhangjiakou.aliyuncs.com/github/abot-world-0-5/launch/en/master.m3u8"
+              data-hls-preview="./_preview/abotworld/master.m3u8"
+              aria-label="ABot-World-0.5 launch film">
+              <a href="https://amap-cvlab.github.io/ABot-World/">Watch on the ABot-World project page</a>
+            </video>
+            <button class="play-preview" type="button" aria-label="Play the ABot-World-0.5 launch film" hidden>
+              <span class="play-label"><span class="play-text">Play film</span></span>
+            </button>
+          </div>
+          <figcaption class="preview-caption">
+            <a class="preview-link" href="https://amap-cvlab.github.io/ABot-World/">ABot-World-0.5 <span aria-hidden="true">↗</span></a>
+            <span>Interactive world simulation</span>
+          </figcaption>
+        </figure>
+        <figure class="preview">
+          <div class="video-frame">
+            <video class="preview-media" controls playsinline preload="none" width="854" height="480"
+              poster="images/fantasyworld-cover.webp"
+              data-hls="https://amap-cvlab.oss-cn-zhangjiakou.aliyuncs.com/github/fantasy-world-20261214/film/master.m3u8"
+              data-hls-preview="./_preview/fantasyworld/master.m3u8"
+              aria-label="FantasyWorld promotional film">
+              <a href="https://fantasy-amap.github.io/fantasy-world/">Watch on the FantasyWorld project page</a>
+            </video>
+            <button class="play-preview" type="button" aria-label="Play the FantasyWorld promotional film" hidden>
+              <span class="play-label"><span class="play-text">Play film</span></span>
+            </button>
+          </div>
+          <figcaption class="preview-caption">
+            <a class="preview-link" href="https://fantasy-amap.github.io/fantasy-world/">FantasyWorld <span aria-hidden="true">↗</span></a>
+            <span>Joint video and 3D generation</span>
+          </figcaption>
+        </figure>
+        <figure class="preview">
+          <div class="video-frame">
+            <video class="preview-media" controls playsinline preload="none" width="1920" height="1080"
+              poster="images/fantasy-talking-cover.webp"
+              data-hls="https://amap-cvlab.oss-cn-zhangjiakou.aliyuncs.com/github/fantasy-talking/film/master.m3u8"
+              data-hls-preview="./_preview/fantasytalking/master.m3u8"
+              aria-label="FantasyTalking promotional film">
+              <a href="https://fantasy-amap.github.io/fantasy-talking/">Watch on the FantasyTalking project page</a>
+            </video>
+            <button class="play-preview" type="button" aria-label="Play the FantasyTalking promotional film" hidden>
+              <span class="play-label"><span class="play-text">Play film</span></span>
+            </button>
+          </div>
+          <figcaption class="preview-caption">
+            <a class="preview-link" href="https://fantasy-amap.github.io/fantasy-talking/">FantasyTalking <span aria-hidden="true">↗</span></a>
+            <span>Audio-driven portrait animation</span>
+          </figcaption>
+        </figure>
+      </div>
+    </section>
+
+    <section class="news-section" id="news-section" aria-labelledby="news-title">
+      <div class="section-layout">
+        <div class="section-heading">
+          <h2 id="news-title">News</h2>
+          <button class="news-toggle" type="button" aria-expanded="false" aria-controls="updates" hidden>
+            <span>All news</span><svg aria-hidden="true"><use href="#next"/></svg>
+          </button>
+        </div>
+        <div class="news-content">
+          <ol class="news-list" id="updates">
+            <li>
+              <time datetime="2026-12-04">Dec 4, 2026</time>
+              <p>Our <a href="https://arxiv.org/abs/2612.05986">ABot-World-0.5 technical report</a> examines how scaling interaction data and model capacity affects physical consistency.</p>
+            </li>
+            <li>
+              <time datetime="2026-12-01">Dec 1, 2026</time>
+              <p>ABot-World-0.5 Halo ranked first on <a href="https://meituan-longcat.github.io/WBench/#leaderboard">WBench Navigation</a> for both <a href="https://arxiv.org/html/2612.05986v2#S5.T3">Average (84.8) and Physical (74.2)</a> among 15 public entries evaluated on 158 cases with Qwen3.8-27B.</p>
+            </li>
+            <li>
+              <time datetime="2026-11-27">Nov 27, 2026</time>
+              <p>We released the <a href="https://fantasy-amap.github.io/FantasyEvo/">FantasyEvo</a> preprint on learning model-specific prompt rules from generated videos to improve physical fidelity.</p>
+            </li>
+            <li class="more-news">
+              <time datetime="2026-11">Nov 2026</time>
+              <p>We released Iris and Iris-BiT with six interactive examples on Nov 24. <a href="https://go.reactor.inc/abot-halo">Halo went live on Reactor</a> on Nov 25. <a href="https://amap-cvlab.github.io/ABot-World/#models">Explore both variants.</a></p>
+            </li>
+            <li class="more-news">
+              <time datetime="2026-10">Oct 2026</time>
+              <p>We posted preprints on long rollouts (<a href="https://fantasy-amap.github.io/LongForcing/">LongForcing</a>), geometry in video generation (<a href="https://fantasy-amap.github.io/GAD/">GAD</a>), latent actions (<a href="https://fantasy-amap.github.io/OneLA/">OneLA</a>), and 3D Gaussian scene generation (<a href="https://fantasy-amap.github.io/TriFold/">TriFold</a>).</p>
+            </li>
+            <li class="more-news">
+              <time datetime="2026-09-08">Sep 8, 2026</time>
+              <p>We released the <a href="https://github.com/amap-cvlab/ABot-World/blob/main/README-v0.md">ABot-World-0 Docker environment</a> on Docker Hub and Alibaba Cloud Container Registry.</p>
+            </li>
+            <li class="more-news">
+              <time datetime="2026-08">Aug 2026</time>
+              <p>We released <a href="https://huggingface.co/datasets/acvlab/ABot-World-Explorer-500h">500 hours of action-annotated training data</a> and shared a recorded <a href="https://amap-cvlab.github.io/abot-world-0-24h/">24-hour continuous rollout</a> from ABot-World-0.</p>
+            </li>
+            <li class="more-news">
+              <time datetime="2026-07">Jul 2026</time>
+              <p>We released <a href="https://amap-cvlab.github.io/ABot-World/abot-world-0.html">ABot-World-0</a> with inference code and weights, and published its <a href="https://arxiv.org/abs/2607.19191">technical report</a>.</p>
+            </li>
+            <li>
+              <time datetime="2026-02-13">Feb 13, 2026</time>
+              <p>FantasyWorld 1.0 debuted at No. 1 on both <a href="https://huggingface.co/spaces/Howieeeee/WorldScore_Leaderboard/blob/bcefd9b72cf1571b0771cec0260e90e30444c76a/leaderboard.csv">WorldScore-Static (80.45) and WorldScore-Dynamic (71.39)</a>.</p>
+            </li>
+            <li class="more-news">
+              <time datetime="2026-01">Jan 2026</time>
+              <p><a href="https://proceedings.iclr.cc/paper_files/paper/2026/hash/a9500ba57161026d7f3f17f9f88d9a90-Abstract-Conference.html">FantasyWorld</a> was accepted to ICLR 2026. We released the preprint, training code, inference code, and weights for <a href="https://fantasy-amap.github.io/fantasy-vln/">FantasyVLN</a>.</p>
+            </li>
+            <li class="more-news">
+              <time datetime="2025-12-28">Dec 28, 2025</time>
+              <p>FantasyWorld-0.1 led the 3D WorldScore-Static ranking with 78.55 in the <a href="https://huggingface.co/spaces/Howieeeee/WorldScore_Leaderboard/blob/0a41776a8aec20c57a8cd3e0af78af4364ef45b5/leaderboard.csv">December 28 snapshot</a>.</p>
+            </li>
+            <li class="more-news">
+              <time datetime="2025-11">Nov 2025</time>
+              <p><a href="https://fantasy-amap.github.io/fantasy-talking2/">FantasyTalking2</a> and <a href="https://fantasy-amap.github.io/fantasy-hsi/">FantasyHSI</a> were accepted to AAAI 2026.</p>
+            </li>
+            <li class="more-news">
+              <time datetime="2025-08">Aug 2025</time>
+              <p>We released inference code and model weights for <a href="https://github.com/Fantasy-AMAP/fantasy-portrait">FantasyPortrait</a>.</p>
+            </li>
+            <li class="more-news">
+              <time datetime="2025-07">Jul 2025</time>
+              <p><a href="https://fantasy-amap.github.io/fantasy-talking/">FantasyTalking</a> was accepted to ACM Multimedia 2025.</p>
+            </li>
+            <li class="more-news">
+              <time datetime="2025-04">Apr 2025</time>
+              <p>We released inference code and weights for <a href="https://github.com/Fantasy-AMAP/fantasy-talking">FantasyTalking</a> and <a href="https://github.com/Fantasy-AMAP/fantasy-id">FantasyID</a>.</p>
+            </li>
+          </ol>
+        </div>
+      </div>
+    </section>
+
+    <section class="experience-section" id="experience-section" aria-labelledby="experience-title">
+      <div class="section-layout">
+        <h2 id="experience-title">Experience and education</h2>
+        <ul class="experience-list">
+          <li>
+            <span class="experience-date">2016–present</span>
+            <div>
+              <h3>AMAP, Alibaba Group</h3>
+              <p>Senior AI Researcher and Team Lead</p>
+            </div>
+          </li>
+          <li>
+            <span class="experience-date">2013–2016</span>
+            <div>
+              <h3>Beihang University</h3>
+              <p>Master of Engineering and Researcher</p>
+            </div>
+          </li>
+          <li>
+            <span class="experience-date">2009–2013</span>
+            <div>
+              <h3>Zhejiang University of Technology</h3>
+              <p>Bachelor of Engineering</p>
+            </div>
+          </li>
+        </ul>
+      </div>
+    </section>
+
+    <section class="publications-section" id="publications-section" aria-labelledby="publications-title">
+      <div class="section-heading">
+        <h2 id="publications-title">Selected publications</h2>
+        <a class="plain-link" href="https://scholar.google.com/citations?user=vGy7egcAAAAJ">Google Scholar <svg aria-hidden="true"><use href="#external"/></svg></a>
+      </div>
+      <div class="publication-tools">
+        <div class="filters" role="group" aria-label="Publication type" hidden>
+          <button type="button" aria-pressed="true" data-filter="all">All</button>
+          <button type="button" aria-pressed="false" data-filter="conference">Conferences</button>
+          <button type="button" aria-pressed="false" data-filter="preprint">Preprints</button>
+          <button type="button" aria-pressed="false" data-filter="report">Reports</button>
+        </div>
+        <p>I publish as <strong>Fan Jiang</strong>.</p>
+      </div>
+      <div class="publication-list">
+        <article class="publication" data-type="report">
+          <a class="paper-visual" href="https://amap-cvlab.github.io/ABot-World/" aria-label="ABot-World-0.5 project page">
+            <img loading="lazy" width="1920" height="1146" src="images/abot-world-0-5-cover.webp" alt="">
+          </a>
+          <div class="paper-details">
+            <p class="publication-venue">Technical report 2026</p>
+            <h3 class="publication-title"><a href="https://arxiv.org/abs/2612.05986">ABot-World-0.5: Reliable Physical Intelligence via Scaling</a></h3>
+            <p class="authors"><strong>Fan Jiang</strong> et al.</p>
+            <div class="publication-links">
+              <a href="https://arxiv.org/abs/2612.05986">Report</a>
+              <a href="https://amap-cvlab.github.io/ABot-World/">Project</a>
+              <a href="https://github.com/amap-cvlab/ABot-World">Code</a>
+            </div>
+          </div>
+        </article>
+        <article class="publication" data-type="preprint">
+          <a class="paper-visual" href="https://fantasy-amap.github.io/FantasyEvo/" aria-label="FantasyEvo project page">
+            <img loading="lazy" width="1920" height="1080" src="images/covers/fantasyevo-title.webp" alt="">
+          </a>
+          <div class="paper-details">
+            <p class="publication-venue">Preprint 2026</p>
+            <h3 class="publication-title"><a href="https://arxiv.org/abs/2611.37090">FantasyEvo: Self-Evolving Harnesses for Physically Faithful Video Generation</a></h3>
+            <p class="authors">Mingju Gao, Zhaoxu Sun, <strong>Fan Jiang</strong>, Ziyu Zhu, Mengchao Wang, Chiyu Wang, Qiuyu Ding, Mu Xu, Hao Tang</p>
+            <p class="publication-role">Equal contribution, Project lead, Corresponding author</p>
+            <div class="publication-links">
+              <a href="https://arxiv.org/abs/2611.37090">Paper</a>
+              <a href="https://fantasy-amap.github.io/FantasyEvo/">Project</a>
+            </div>
+          </div>
+        </article>
+        <article class="publication" data-type="preprint">
+          <a class="paper-visual" href="https://fantasy-amap.github.io/TriFold/" aria-label="TriFold project page">
+            <img loading="lazy" width="1920" height="1080" src="images/covers/proj-trifold.webp" alt="">
+          </a>
+          <div class="paper-details">
+            <p class="publication-venue">Preprint 2026</p>
+            <h3 class="publication-title"><a href="https://arxiv.org/abs/2610.23050">TriFold: Folding Irregular 3D Gaussians into Structured Latents for 3D Scene Generation</a></h3>
+            <p class="authors">Yun Wang, Chiyu Wang, <strong>Fan Jiang</strong>, Ziyu Zhu, Zhaoxu Sun, Guangchi Fang, Mu Xu, Dapeng Wu</p>
+            <p class="publication-role">Equal contribution, Corresponding author</p>
+            <div class="publication-links">
+              <a href="https://arxiv.org/abs/2610.23050">Paper</a>
+              <a href="https://fantasy-amap.github.io/TriFold/">Project</a>
+              <a href="https://github.com/Fantasy-AMAP/TriFold">Code</a>
+            </div>
+          </div>
+        </article>
+        <article class="publication" data-type="preprint">
+          <a class="paper-visual" href="https://fantasy-amap.github.io/OneLA/" aria-label="OneLA project page">
+            <img loading="lazy" width="1920" height="1080" src="images/covers/onela-existing-title.webp" alt="">
+          </a>
+          <div class="paper-details">
+            <p class="publication-venue">Preprint 2026</p>
+            <h3 class="publication-title"><a href="https://arxiv.org/abs/2610.20160">OneLA: Learning Many Worlds from Latent Actions</a></h3>
+            <p class="authors">Ziyu Zhu, Zhaoxu Sun, <strong>Fan Jiang</strong>, Chiyu Wang, Junfeng Ni, Mu Xu</p>
+            <p class="publication-role">Corresponding author</p>
+            <div class="publication-links">
+              <a href="https://arxiv.org/abs/2610.20160">Paper</a>
+              <a href="https://fantasy-amap.github.io/OneLA/">Project</a>
+            </div>
+          </div>
+        </article>
+        <article class="publication" data-type="preprint">
+          <a class="paper-visual" href="https://fantasy-amap.github.io/GAD/" aria-label="GAD project page">
+            <img loading="lazy" width="1920" height="1080" src="images/covers/proj-gad.webp" alt="">
+          </a>
+          <div class="paper-details">
+            <p class="publication-venue">Preprint 2026</p>
+            <h3 class="publication-title"><a href="https://arxiv.org/abs/2610.18779">GAD: Geometry Attention Distillation for Consistent Video Generation</a></h3>
+            <p class="authors">Junfeng Ni, Ziyu Zhu, <strong>Fan Jiang</strong>, Yu Liu, Chiyu Wang, Jiawei Zhang, Zhaoxu Sun, Mu Xu, Siyuan Huang, Yixin Chen</p>
+            <p class="publication-role">Equal contribution, Project lead, Corresponding author</p>
+            <div class="publication-links">
+              <a href="https://arxiv.org/abs/2610.18779">Paper</a>
+              <a href="https://fantasy-amap.github.io/GAD/">Project</a>
+            </div>
+          </div>
+        </article>
+        <article class="publication" data-type="preprint">
+          <a class="paper-visual" href="https://fantasy-amap.github.io/LongForcing/" aria-label="LongForcing project page">
+            <img loading="lazy" width="1920" height="1080" src="images/covers/longforcing-title.webp" alt="">
+          </a>
+          <div class="paper-details">
+            <p class="publication-venue">Preprint 2026</p>
+            <h3 class="publication-title"><a href="https://arxiv.org/abs/2610.18289">LongForcing: Scaling Temporal Manifold Matching for Long-Horizon World Rollout</a></h3>
+            <p class="authors">Ziyu Zhu, Zhaoxu Sun, <strong>Fan Jiang</strong>, Mengchao Wang, Junfeng Ni, Ting-Bing Xu, Zhicheng Liu, Mu Xu</p>
+            <p class="publication-role">Equal contribution, Corresponding author</p>
+            <div class="publication-links">
+              <a href="https://arxiv.org/abs/2610.18289">Paper</a>
+              <a href="https://fantasy-amap.github.io/LongForcing/">Project</a>
+              <a href="https://github.com/Fantasy-AMAP/LongForcing">Code</a>
+            </div>
+          </div>
+        </article>
+        <article class="publication" data-type="report">
+          <a class="paper-visual" href="https://amap-cvlab.github.io/ABot-World/abot-world-0.html" aria-label="ABot-World-0 project page">
+            <img loading="lazy" width="1164" height="640" src="images/covers/abot-world-0-grid.webp" alt="">
+          </a>
+          <div class="paper-details">
+            <p class="publication-venue">Technical report 2026</p>
+            <h3 class="publication-title"><a href="https://arxiv.org/abs/2607.19191">ABot-World-0: Infinite Interactive World Rollout on a Single Desktop GPU</a></h3>
+            <p class="authors">ABot-World Team</p>
+            <p class="publication-role">Project lead</p>
+            <div class="publication-links">
+              <a href="https://arxiv.org/abs/2607.19191">Report</a>
+              <a href="https://amap-cvlab.github.io/ABot-World/abot-world-0.html">Project archive</a>
+              <a href="https://github.com/amap-cvlab/ABot-World/blob/main/README-v0.md">Code and setup</a>
+            </div>
+          </div>
+        </article>
+        <article class="publication" data-type="conference">
+          <a class="paper-visual" href="https://fantasy-amap.github.io/fantasy-vln/" aria-label="FantasyVLN project page">
+            <img loading="lazy" width="1672" height="941" src="images/covers/fantasy-vln-brand.webp" alt="">
+          </a>
+          <div class="paper-details">
+            <p class="publication-venue">CVPR 2026</p>
+            <h3 class="publication-title"><a href="https://openaccess.thecvf.com/content/CVPR2026/html/Zuo_FantasyVLN_Unified_Multimodal_Chain-of-Thought_Reasoning_for_Vision-and-Language_Navigation_CVPR_2026_paper.html">FantasyVLN: Unified Multimodal Chain-of-Thought Reasoning for Vision-and-Language Navigation</a></h3>
+            <p class="authors">Jing Zuo, Lingzhou Mu, <strong>Fan Jiang</strong>, Chengcheng Ma, Mu Xu, Yonggang Qi</p>
+            <p class="publication-role">Equal contribution, Project lead</p>
+            <div class="publication-links">
+              <a href="https://openaccess.thecvf.com/content/CVPR2026/html/Zuo_FantasyVLN_Unified_Multimodal_Chain-of-Thought_Reasoning_for_Vision-and-Language_Navigation_CVPR_2026_paper.html">Paper</a>
+              <a href="https://fantasy-amap.github.io/fantasy-vln/">Project</a>
+              <a href="https://github.com/Fantasy-AMAP/fantasy-vln">Code</a>
+            </div>
+          </div>
+        </article>
+        <article class="publication" data-type="conference">
+          <a class="paper-visual" href="https://fantasy-amap.github.io/fantasy-world/" aria-label="FantasyWorld project page">
+            <img loading="lazy" width="1920" height="1080" src="images/fantasyworld-cover.webp" alt="">
+          </a>
+          <div class="paper-details">
+            <p class="publication-venue">ICLR 2026</p>
+            <h3 class="publication-title"><a href="https://proceedings.iclr.cc/paper_files/paper/2026/hash/a9500ba57161026d7f3f17f9f88d9a90-Abstract-Conference.html">FantasyWorld: Geometry-Consistent World Modeling via Unified Video and 3D Prediction</a></h3>
+            <p class="authors">Yixiang Dai, <strong>Fan Jiang</strong>, Chiyu Wang, Mu Xu, Yonggang Qi</p>
+            <p class="publication-role">Equal contribution, Project lead, Corresponding author</p>
+            <div class="publication-links">
+              <a href="https://proceedings.iclr.cc/paper_files/paper/2026/hash/a9500ba57161026d7f3f17f9f88d9a90-Abstract-Conference.html">Paper</a>
+              <a href="https://fantasy-amap.github.io/fantasy-world/">Project</a>
+              <a href="https://github.com/Fantasy-AMAP/fantasy-world">Code</a>
+            </div>
+          </div>
+        </article>
+        <article class="publication" data-type="conference">
+          <a class="paper-visual" href="https://fantasy-amap.github.io/fantasy-talking2/" aria-label="FantasyTalking2 project page">
+            <img loading="lazy" width="1672" height="941" src="images/covers/fantasy-talking2-brand.webp" alt="">
+          </a>
+          <div class="paper-details">
+            <p class="publication-venue">AAAI 2026</p>
+            <h3 class="publication-title"><a href="https://arxiv.org/abs/2508.11255">FantasyTalking2: Timestep-Layer Adaptive Preference Optimization for Audio-Driven Portrait Animation</a></h3>
+            <p class="authors">Mengchao Wang, Qiang Wang, <strong>Fan Jiang</strong>, Mu Xu</p>
+            <p class="publication-role">Project lead</p>
+            <div class="publication-links">
+              <a href="https://arxiv.org/abs/2508.11255">Paper</a>
+              <a href="https://fantasy-amap.github.io/fantasy-talking2/">Project</a>
+              <a href="https://github.com/Fantasy-AMAP/fantasy-talking2">Code</a>
+            </div>
+          </div>
+        </article>
+        <article class="publication" data-type="conference">
+          <a class="paper-visual" href="https://fantasy-amap.github.io/fantasy-hsi/" aria-label="FantasyHSI project page">
+            <img loading="lazy" width="1920" height="1080" src="images/covers/fantasy-hsi-existing-title.webp" alt="">
+          </a>
+          <div class="paper-details">
+            <p class="publication-venue">AAAI 2026</p>
+            <h3 class="publication-title"><a href="https://doi.org/10.1609/aaai.v40i10.37758">FantasyHSI: Video-Generation-Centric 4D Human Synthesis in Any Scene Through a Graph-Based Multi-Agent Framework</a></h3>
+            <p class="authors">Lingzhou Mu, Qiang Wang, <strong>Fan Jiang</strong>, Mengchao Wang, Mu Xu, Kai Zhang</p>
+            <p class="publication-role">Project lead</p>
+            <div class="publication-links">
+              <a href="https://doi.org/10.1609/aaai.v40i10.37758">Paper</a>
+              <a href="https://fantasy-amap.github.io/fantasy-hsi/">Project</a>
+              <a href="https://github.com/Fantasy-AMAP/fantasy-hsi">Code</a>
+            </div>
+          </div>
+        </article>
+        <article class="publication" data-type="conference">
+          <a class="paper-visual" href="https://fantasy-amap.github.io/fantasy-talking/" aria-label="FantasyTalking project page">
+            <img loading="lazy" width="1600" height="900" src="images/fantasy-talking-cover.webp" alt="">
+          </a>
+          <div class="paper-details">
+            <p class="publication-venue">ACM Multimedia 2025</p>
+            <h3 class="publication-title"><a href="https://arxiv.org/abs/2504.04842">FantasyTalking: Realistic Talking Portrait Generation via Coherent Motion Synthesis</a></h3>
+            <p class="authors">Mengchao Wang, Qiang Wang, <strong>Fan Jiang</strong>, Yaqi Fan, Yunpeng Zhang, Yonggang Qi, Kun Zhao, Mu Xu</p>
+            <p class="publication-role">Project lead</p>
+            <div class="publication-links">
+              <a href="https://arxiv.org/abs/2504.04842">Paper</a>
+              <a href="https://fantasy-amap.github.io/fantasy-talking/">Project</a>
+              <a href="https://github.com/Fantasy-AMAP/fantasy-talking">Code</a>
+            </div>
+          </div>
+        </article>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <p>© 2026 Frank Jiang</p>
+    <nav aria-label="Footer">
+      <a href="https://mapmyvisitors.com/web/1c15f">Visitor map</a>
+      <a href="#top">Back to top <span aria-hidden="true">↑</span></a>
+    </nav>
+  </footer>
 </body>
-
 </html>

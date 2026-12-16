@@ -1,212 +1,235 @@
-document.addEventListener('DOMContentLoaded', () => {
-    loadProfile();
-    loadBibtex();
+const header = document.querySelector(".site-header");
+const menu = header.querySelector(".menu-toggle");
+const nav = header.querySelector("nav");
+menu.hidden = false;
+
+function toggleMenu(open) {
+  menu.setAttribute("aria-expanded", String(open));
+  menu.querySelector("use").setAttribute("href", open ? "#close" : "#menu-lines");
+}
+
+menu.addEventListener("click", () => {
+  const open = menu.getAttribute("aria-expanded") !== "true";
+  toggleMenu(open);
+  if (open) nav.querySelector("a").focus({ preventScroll: true });
+});
+document.addEventListener("click", event => {
+  if (menu.getAttribute("aria-expanded") === "true" && !menu.contains(event.target)) toggleMenu(false);
+});
+header.addEventListener("focusout", event => {
+  if (!header.contains(event.relatedTarget)) toggleMenu(false);
+});
+header.addEventListener("keydown", event => {
+  if (event.key === "Escape" && menu.getAttribute("aria-expanded") === "true") {
+    toggleMenu(false);
+    menu.focus();
+  }
 });
 
-// 1. 加载个人基础信息
-function loadProfile() {
-    if (typeof profileData === 'undefined') return;
+// Keep the visible section in the navigation even after a filter or resize.
+const links = [...nav.querySelectorAll("a")];
+const targets = links.map(link => document.querySelector(link.hash));
+function markSection() {
+  const threshold = header.getBoundingClientRect().bottom + 80;
+  const current = targets.findLastIndex(section => section.getBoundingClientRect().top <= threshold);
+  links.forEach((link, index) => {
+    if (index === current) link.setAttribute("aria-current", "location");
+    else link.removeAttribute("aria-current");
+  });
+}
+document.addEventListener("scroll", markSection, { passive: true });
+new ResizeObserver(markSection).observe(document.body);
 
-    document.getElementById('name').innerText = profileData.name;
-    document.getElementById('role').innerHTML = profileData.role;
-    document.getElementById('bio-text').innerHTML = profileData.bio;
-
-    // --- 处理多邮箱逻辑 ---
-    const emailContainer = document.getElementById('email-container');
-    emailContainer.innerHTML = ''; // 清空现有内容
-
-    // 检查是否有 emails 数组
-    if (profileData.emails && profileData.emails.length > 0) {
-        profileData.emails.forEach(mail => {
-            // 为每个邮箱生成一行 HTML
-            emailContainer.innerHTML += `
-                <p>
-                    <i class="fas fa-envelope"></i> 
-                    <a href="mailto:${mail}">${mail}</a>
-                </p>
-            `;
-        });
-    } 
-    // 兼容旧写法：如果 data.js 还没改，只有单数 email 字段
-    else if (profileData.email) {
-        emailContainer.innerHTML = `
-            <p>
-                <i class="fas fa-envelope"></i> 
-                <a href="mailto:${profileData.email}">${profileData.email}</a>
-            </p>
-        `;
+for (const copy of document.querySelectorAll(".copy")) {
+  if (!navigator.clipboard?.writeText) break;
+  copy.hidden = false;
+  const address = copy.previousElementSibling;
+  const message = document.createElement("span");
+  message.className = "copy-status";
+  message.setAttribute("role", "status");
+  copy.after(message);
+  let reset;
+  copy.addEventListener("click", async () => {
+    try {
+      await navigator.clipboard.writeText(address.textContent.trim());
+      copy.querySelector("use").setAttribute("href", "#check");
+      message.textContent = "Copied";
+    } catch {
+      const range = document.createRange();
+      range.selectNodeContents(address);
+      const selection = window.getSelection();
+      selection.removeAllRanges();
+      selection.addRange(range);
+      message.textContent = "Select and copy the address";
     }
-
-    // 如果 data.js 里有 hiring 字段，则显示；否则隐藏该章节
-    const hiringSection = document.getElementById('join-us-section');
-    const hiringText = document.getElementById('join-us-text');
-    
-    if (profileData.hiring) {
-        hiringText.innerHTML = profileData.hiring;
-        hiringSection.style.display = "block";
-    } else {
-        hiringSection.style.display = "none";
-    }
-
-    const socialContainer = document.getElementById('social-links');
-    socialContainer.innerHTML = ''; 
-    // Google Scholar
-    if (profileData.scholarLink) {
-        socialContainer.innerHTML += `<a href="${profileData.scholarLink}" target="_blank" title="Google Scholar"><i class="fas fa-graduation-cap"></i></a>`;
-    }
-    // GitHub
-    if (profileData.githubLink) {
-        socialContainer.innerHTML += `<a href="${profileData.githubLink}" target="_blank" title="GitHub"><i class="fab fa-github"></i></a>`;
-    }
-    // X (Twitter)
-    if (profileData.xLink) {
-        // FontAwesome 6 新版有一个专门的 'fa-x-twitter' 图标
-        // 如果你的图标库版本较旧，也可以用 'fa-twitter'
-        socialContainer.innerHTML += `
-            <a href="${profileData.xLink}" target="_blank" title="X (Twitter)">
-                <i class="fa-brands fa-x-twitter"></i>
-            </a>`;
-    }
-    // 新增：小红书 (Red)
-    if (profileData.xhsLink) {
-        // 使用一个红色的 '书本' 图标代表小红书，或者用 'fa-heart'
-        socialContainer.innerHTML += `
-            <a href="${profileData.xhsLink}" target="_blank" title="Xiaohongshu (RedNote)" class="xiaohongshu-icon">
-                <i class="fas fa-book-open"></i>
-            </a>`;
-    }
-
-    const newsContainer = document.getElementById('news-list');
-    newsContainer.innerHTML = '';
-    if (profileData.news) {
-        profileData.news.forEach(item => {
-            newsContainer.innerHTML += `
-                <div class="timeline-item">
-                    <span class="news-date">${item.date}</span>
-                    <span class="news-content">${item.content}</span>
-                </div>
-            `;
-        });
-    }
-
-    const expContainer = document.getElementById('experience-list');
-    expContainer.innerHTML = '';
-    if (profileData.experience) {
-        profileData.experience.forEach(item => {
-            expContainer.innerHTML += `
-                <div class="job-item">
-                    <div class="job-header">
-                        <span class="job-role">${item.role}</span>
-                        <span class="job-year">${item.year}</span>
-                    </div>
-                    <div class="job-company">${item.company}</div>
-                </div>
-            `;
-        });
-    }
-
-    // --- 渲染访问统计地图 ---
-    const mapContainer = document.getElementById('visitor-map');
-    if (profileData.mapWidget) {
-        mapContainer.innerHTML = profileData.mapWidget;
-    }
+    clearTimeout(reset);
+    reset = setTimeout(() => {
+      message.textContent = "";
+      copy.querySelector("use").setAttribute("href", "#copy");
+    }, 2000);
+  });
 }
 
-// 2. BibTex 解析与渲染
-function loadBibtex() {
-    if (!profileData.bibtex) return;
+const strip = document.querySelector(".work-strip");
+const projectControls = document.querySelector(".project-controls");
+const [previousProject, nextProject] = projectControls.querySelectorAll("button");
+const reducedMotion = window.matchMedia("(prefers-reduced-motion: reduce)");
 
-    const rawBib = profileData.bibtex;
-    const papers = parseBibtex(rawBib);
-    const paperContainer = document.getElementById('paper-list');
-    
-    // 按年份降序
-    papers.sort((a, b) => (b.year || 0) - (a.year || 0));
-
-    paperContainer.innerHTML = '';
-
-    papers.forEach(paper => {
-        let authorsHtml = paper.author || "Unknown Author";
-
-        // 1. 还原作者名字高亮逻辑（不再追加 role）
-        authorsHtml = authorsHtml.replace(/Jiang, Fan|Fan Jiang|姜帆/gi, '<span class="me">$&</span>');
-
-        // 2. 新增：生成独立的 Role 标签 HTML
-        // 如果有 role，生成一个带样式的 div；如果没有，为空字符串
-        const roleHtml = paper.role 
-            ? `<div class="paper-role-container"><span class="role-badge"><i class="fas fa-tag"></i> ${paper.role}</span></div>` 
-            : '';
-
-        const venue = paper.journal || paper.booktitle || "Preprint / Other";
-
-        // URL 跳转逻辑
-        const hasUrl = paper.url && paper.url.length > 0;
-        const hasGithub = paper.github && paper.github.length > 0;
-
-        const clickableClass = hasUrl ? 'clickable-paper' : '';
-        const clickAction = hasUrl ? `onclick="window.open('${paper.url}', '_blank')"` : '';
-        const linkIcon = hasUrl ? '<i class="fas fa-external-link-alt link-icon"></i>' : '';
-        const githubIcon = hasGithub ? `<img src="https://img.shields.io/github/stars/${paper.github}?style=social" alt="GitHub Stars">` : '';
-
-        // 3. 插入 HTML：注意 roleHtml 放在 title 和 authors 之间
-        paperContainer.innerHTML += `
-            <div class="paper-item ${clickableClass}" ${clickAction}>
-                <div class="paper-year">${paper.year || ''}</div>
-                
-                <div class="paper-title">
-                    ${paper.title || 'Untitled'}
-                    ${linkIcon}
-                    ${githubIcon}
-                </div>
-
-                ${roleHtml}  <!-- 插入在这里 -->
-
-                <div class="paper-authors">${authorsHtml}</div>
-                <div class="paper-venue">${venue}</div>
-            </div>
-        `;
-    });
+function updateArrows() {
+  previousProject.disabled = strip.scrollLeft < 1;
+  nextProject.disabled = strip.scrollLeft + strip.clientWidth >= strip.scrollWidth - 1;
 }
 
-// 3. BibTex 解析器
-function parseBibtex(input) {
-    const entries = [];
-    const regex = /@(\w+)\s*\{([^,]+),([\s\S]*?)(?=@|$)/g;
-    
-    let match;
-    while ((match = regex.exec(input)) !== null) {
-        const type = match[1];
-        const content = match[3];
-        
-        const entry = { type: type };
-        
-        const extractField = (fieldName) => {
-            const fieldRegex = new RegExp(fieldName + "\\s*=\\s*\\{([\\s\\S]*?)\\}", "i");
-            const m = content.match(fieldRegex);
-            if (m) {
-                return m[1].replace(/[\r\n]+/g, ' ').replace(/\s+/g, ' ').trim();
-            }
-            return null;
-        };
+function moveProject(direction) {
+  const step = strip.children[1].offsetLeft - strip.children[0].offsetLeft;
+  const index = direction > 0 ? Math.floor((strip.scrollLeft + 1) / step) : Math.ceil((strip.scrollLeft - 1) / step);
+  strip.scrollTo({ left: (index + direction) * step, behavior: reducedMotion.matches ? "instant" : "smooth" });
+}
 
-        entry.title = extractField('title');
-        entry.author = extractField('author');
-        entry.journal = extractField('journal');
-        entry.booktitle = extractField('booktitle');
-        entry.url = extractField('url');
-        entry.github = extractField('github');
-        
-        // --- 新增：提取 role 字段 ---
-        entry.role = extractField('role');
-        
-        const yearStr = extractField('year');
-        if (yearStr) entry.year = parseInt(yearStr);
+projectControls.hidden = false;
+previousProject.addEventListener("click", () => moveProject(-1));
+nextProject.addEventListener("click", () => moveProject(1));
+strip.addEventListener("scroll", updateArrows, { passive: true });
+new ResizeObserver(updateArrows).observe(strip);
 
-        entries.push(entry);
+const films = document.querySelectorAll(".video-frame video");
+const localPreview = ["127.0.0.1", "localhost"].includes(location.hostname);
+
+for (const film of films) {
+  const button = film.parentElement.querySelector(".play-preview");
+  const label = button.querySelector(".play-text");
+  const initialLabel = label.textContent;
+  const streamUrl = localPreview ? film.dataset.hlsPreview : film.dataset.hls;
+  let stream;
+  let streamFailed = false;
+
+  const showPoster = (buttonLabel = initialLabel) => {
+    const restoreFocus = document.activeElement === film;
+    if (streamUrl) {
+      film.removeEventListener("error", failStream);
+      stream?.destroy();
+      stream = undefined;
+      film.removeAttribute("src");
     }
-    return entries;
+    film.controls = false;
+    film.inert = true;
+    film.load();
+    label.textContent = buttonLabel;
+    button.classList.toggle("retry", buttonLabel === "Try again");
+    button.hidden = false;
+    if (restoreFocus) button.focus({ preventScroll: true });
+  };
+
+  const failStream = () => {
+    streamFailed = true;
+    showPoster("Try again");
+  };
+
+  film.controls = false;
+  film.inert = true;
+  button.hidden = false;
+
+  button.addEventListener("click", async () => {
+    const keyboardFocus = document.activeElement === button;
+    button.disabled = true;
+    button.classList.remove("retry");
+    label.textContent = "Loading…";
+    streamFailed = false;
+    try {
+      if (streamUrl) {
+        const Hls = window.Hls;
+        const nativeHls = film.canPlayType("application/vnd.apple.mpegurl");
+        if (nativeHls && ("ManagedMediaSource" in window || !Hls?.isSupported())) {
+          film.addEventListener("error", failStream, { once: true });
+          film.src = streamUrl;
+        } else if (Hls?.isSupported()) {
+          stream = new Hls({ maxBufferLength: 12, maxMaxBufferLength: 24 });
+          stream.on(Hls.Events.ERROR, (_event, error) => {
+            if (error.fatal) failStream();
+          });
+          stream.loadSource(streamUrl);
+          stream.attachMedia(film);
+        } else {
+          throw new Error("This browser does not support HLS playback.");
+        }
+      } else if (film.error) {
+        film.load();
+      }
+      await film.play();
+      film.inert = false;
+      film.controls = true;
+      button.hidden = true;
+      if (keyboardFocus && document.activeElement === document.body) {
+        film.focus({ preventScroll: true });
+      }
+    } catch (error) {
+      if (!streamFailed) {
+        const buttonLabel = error.name === "AbortError" ? initialLabel : "Try again";
+        if (streamUrl) showPoster(buttonLabel);
+        else {
+          label.textContent = buttonLabel;
+          button.classList.toggle("retry", buttonLabel === "Try again");
+        }
+      }
+    } finally {
+      button.disabled = false;
+    }
+  });
+
+  film.addEventListener("play", () => {
+    for (const otherFilm of films) {
+      if (otherFilm !== film) otherFilm.pause();
+    }
+  });
+
+  film.addEventListener("ended", () => showPoster());
 }
 
-function renderPublications(sortMethod) {
-    console.log("Sort feature coming soon:", sortMethod);
+const newsToggle = document.querySelector(".news-toggle");
+const moreNews = document.querySelectorAll(".more-news");
+const filters = document.querySelector(".filters");
+const papers = [...document.querySelectorAll(".publication")];
+
+function expandNews(expanded) {
+  newsToggle.setAttribute("aria-expanded", String(expanded));
+  newsToggle.querySelector("span").textContent = expanded ? "Highlights" : "All news";
+  for (const entry of moreNews) entry.hidden = !expanded;
 }
+
+expandNews(false);
+newsToggle.hidden = false;
+newsToggle.addEventListener("click", () => {
+  expandNews(newsToggle.getAttribute("aria-expanded") !== "true");
+  window.ScrollTrigger?.refresh();
+});
+
+filters.hidden = false;
+filters.addEventListener("click", event => {
+  const button = event.target.closest("button");
+  if (!button || button.getAttribute("aria-pressed") === "true") return;
+  for (const option of filters.children) option.setAttribute("aria-pressed", String(option === button));
+  const type = button.dataset.filter;
+  for (const paper of papers) paper.hidden = type !== "all" && type !== paper.dataset.type;
+  animatePapers();
+});
+
+// Keep every title cover at its natural proportions throughout the scroll.
+let paperMotion;
+function animatePapers() {
+  paperMotion?.revert();
+  if (reducedMotion.matches || !window.gsap || !window.ScrollTrigger) return;
+  const { gsap, ScrollTrigger } = window;
+  gsap.registerPlugin(ScrollTrigger);
+  paperMotion = gsap.context(() => {
+    for (const paper of papers) {
+      if (paper.hidden) continue;
+      const cover = paper.querySelector(".paper-visual");
+      gsap.fromTo(cover, { scale: .94, opacity: .65 }, {
+        scale: 1, opacity: 1, ease: "none",
+        scrollTrigger: { trigger: cover, start: "top bottom", end: "top 87%", scrub: true }
+      });
+    }
+  });
+}
+animatePapers();
+reducedMotion.addEventListener("change", animatePapers);
