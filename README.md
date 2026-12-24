@@ -14,7 +14,7 @@ Open [the local homepage](http://127.0.0.1:4173/). The preview server forwards a
 
 The profile uses the original `images/frankjiang.png` avatar. The point-cloud landscape in `images/terrain.webp` is a decorative procedural illustration. On wide screens the profile, contact addresses and open positions stay alongside the research. On smaller screens they appear before the biography.
 
-The 12 selected publications link to their project pages through title covers. Nine covers in `images/covers/` come from the [Fantasy AIGC team library](https://fantasy-amap.github.io/#research), including the team’s concept artwork for FantasyVLN and FantasyTalking2. The other three use the same covers as the featured films. The 2025 FantasyPortrait release remains in the news archive.
+The 12 selected publications link to their project pages through title covers. Nine covers in `images/covers/` come from the [Fantasy AIGC team library](https://fantasy-amap.github.io/#research), including the team’s concept artwork for FantasyVLN, FantasyHSI, and FantasyTalking2. The other three use the same covers as the featured films. The 2025 FantasyPortrait release remains in the news archive.
 
 Geist, GSAP with ScrollTrigger and hls.js are served from `vendor/`. The preview requires no package installation or JavaScript build step.
 
